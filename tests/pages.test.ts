@@ -203,6 +203,35 @@ describe.each(LANGS)("paginas [%s]", (lang) => {
       expect(hrefs.length).toBe(5);
       expect([...hrefs].sort()).toEqual([...pageRoutesFor(lang)].sort());
     });
+
+    it("#paginas: cada link mostra o nome e a descrição de ui.home.featured da sua página", () => {
+      const ui = uiOf(lang);
+      const inner = elementById(pageHtml(home), "paginas")!;
+      const links = [...inner.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+      for (const [page, f] of Object.entries(ui.home.featured) as [string, { name: string; desc: string }][]) {
+        const href = pageRoute(lang, page as Parameters<typeof pageRoute>[1]);
+        const link = links.find((m) => (attrs(`<a ${m[1]}>`).href ?? "").replace(/\/$/, "") === href);
+        expect(link, `link para ${href}`).toBeDefined();
+        const text = norm(textOf(link![2]));
+        expect(text).toContain(f.name);
+        expect(text).toContain(f.desc);
+      }
+    });
+
+    it("mostra a tagline, o título de currently e todos os seus itens", () => {
+      const ui = uiOf(lang);
+      const text = norm(textOf(pageHtml(home)));
+      expect(text).toContain(norm(ui.home.tagline));
+      expect(text).toContain(ui.home.currently.title);
+      for (const i of ui.home.currently.items) {
+        expect(text).toContain(i.label);
+        expect(text).toContain(i.text);
+      }
+    });
+
+    it("sem seção de estatísticas/highlights na home", () => {
+      expect(textOf(pageHtml(home))).not.toMatch(/\$ cat highlights/);
+    });
   });
 
   describe("cursos: progresso e data", () => {
@@ -240,7 +269,7 @@ describe("paginas [pt]: textos literais do spec", () => {
 
   it.each([
     "30% · atualizado em 15/11",
-    "1% · atualizado em 15/11",
+    "25% · atualizado em 09/12",
     "0% · atualizado em 15/11",
   ])("/pt/courses mostra %s", (s) => {
     expect(textOf(pageHtml("/pt/courses"))).toContain(s);

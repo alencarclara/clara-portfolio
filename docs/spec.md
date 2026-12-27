@@ -25,7 +25,7 @@ A home apresenta Clara e leva ao mapa do jogo; o mapa tem cinco caixinhas, cada 
 
 | Página | O que mostra | Fonte do conteúdo |
 | --- | --- | --- |
-| Home | Foto, texto de apresentação curto e botão "Saiba mais" que abre o mapa | `about` (EN/PT) |
+| Home | Foto, `$ whoami`, nome, tagline, apresentação curta (parágrafos com destaques em negrito), "Saiba mais" e LinkedIn; `$ ls featured/` com as 5 páginas em linhas (número, nome, descrição, seta); `$ cat currently.txt` compacto. Sem seção de estatísticas ou contadores | `about` (EN/PT) e `ui.home` |
 | Mapa do jogo | Personagem parecido com Clara anda até cinco caixinhas; link "ver versão simples" e botão de baixar o CV sempre visíveis | Lista das 5 páginas |
 | Atividades Extracurriculares | Integração IME, STEM IME Girls to Girls e LEPV | `activities` |
 | Estágios e Pesquisa | Prio, Ilos, EB (se confirmado) e CNPq | `experience` |
@@ -36,7 +36,7 @@ A home apresenta Clara e leva ao mapa do jogo; o mapa tem cinco caixinhas, cada 
 Regras de estrutura:
 
 - Todas as páginas têm URL própria e abrem sem JavaScript do jogo. O mapa é uma camada por cima.
-- O texto da home em inglês: "Hi, I'm Clara. I'm 23 and in the 4th year of Computer Engineering at IME (Instituto Militar de Engenharia, the Military Institute of Engineering). I co-founded and preside over an entrepreneurship league at my school that has connected with 15 companies and startups, and now I'm looking to build my own." A citação das "maiores startups de IA" fica de fora até haver nomes e permissão.
+- O texto da home em inglês: "Hi, I'm Clara. I'm 23 and in the 4th year of Computer Engineering at IME (Instituto Militar de Engenharia, the Military Institute of Engineering). I co-founded and preside over an entrepreneurship league at my school that has connected with 15 companies and startups, and now I'm looking to study more about AI with courses, researches and side projects." Em PT: "... Cofundei e presido a Liga de Empreendedorismo da Praia Vermelha que já se conectou com 15 empresas e startups. Agora estou em busca de aprofundar meu conhecimento técnico em IA através de pesquisa, cursos e projetos aplicados." A citação das "maiores startups de IA" fica de fora até haver nomes e permissão.
 - O e-mail e o telefone não aparecem no site. Contato = link do LinkedIn (e formulário, se Clara quiser).
 - Mobile e teclado: o mapa precisa ser navegável por toque e por setas/Tab.
 
@@ -73,6 +73,7 @@ Decisões da slice 3 (detalhes em `docs/slice-3.md`):
 - Rotas com prefixo de idioma: `/pt/` e `/en/` (home) e `/pt|en/{activities,experience,courses,projects,journal}`. A raiz `/` escolhe o idioma por `navigator.language` (EN se começar com `en`, senão PT); sem JS mostra os dois links, PT primeiro.
 - `lang` (`en` ou `pt`) é obrigatório em cursos, projetos, experiência e atividades; `translation_of` opcional. Um arquivo por idioma em `src/content/<tipo>/pt/` e `src/content/<tipo>/en/`, com o mesmo nome; o `lang` bate com a pasta e o `draft` é igual nos dois. O `about` segue um arquivo por idioma na pasta plana (`about/pt.md`, `about/en.md`).
 - `ui` tem um arquivo por idioma (`pt.json`, `en.json`) com as mesmas chaves; chave obrigatória `langSwitch: { label, text, name }`. `getUi(lang)` lê o arquivo do idioma.
+- `ui.home`: `whoami`, `pages` (título de `$ ls featured/`), `contact`, `tagline`, `featured.{activities,experience,projects,courses,journal}: { name, desc }` e `currently: { title, items: [{ label, text }] }` (ao menos 1 item; é aqui que se atualiza o "currently").
 - Botão de idioma `#lang-switch` no cabeçalho leva à mesma página no outro idioma; o `<head>` tem `<link rel="alternate" hreflang>`. Todo link interno fica no mesmo idioma e passa por `localePath` (respeita `BASE_URL`).
 - Data curta dos cursos: `dd/mm` em PT e `mm/dd` em EN.
 

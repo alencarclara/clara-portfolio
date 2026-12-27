@@ -6,8 +6,8 @@
   "nav": {
     "label": "Principal",
     "home": "Início",
-    "activities": "Atividades",
-    "experience": "Estágios e Pesquisa",
+    "activities": "Empreendedorismo",
+    "experience": "Estágios",
     "courses": "Cursos",
     "projects": "Projetos",
     "journal": "Journal"
@@ -64,8 +64,48 @@
   },
   "home": {
     "whoami": "$ whoami",
-    "pages": "$ ls páginas/",
-    "contact": "LinkedIn"
+    "pages": "$ ls destaques/",
+    "contact": "LinkedIn",
+    "tagline": "Engenharia de Computação · Empreendedorismo · Tecnologia",
+    "featured": {
+      "activities": {
+        "name": "Empreendedorismo",
+        "desc": "Construindo comunidades e negócios."
+      },
+      "experience": {
+        "name": "Estágios",
+        "desc": "Experiências profissionais e pesquisa acadêmica."
+      },
+      "projects": {
+        "name": "Projetos",
+        "desc": "Desenvolvimento de software e experimentos em tecnologia."
+      },
+      "courses": {
+        "name": "Cursos",
+        "desc": "Cursos, certificações e aprendizado contínuo."
+      },
+      "journal": {
+        "name": "Journal",
+        "desc": "Ideias, reflexões e experiências pelo caminho."
+      }
+    },
+    "currently": {
+      "title": "$ cat atualmente.txt",
+      "items": [
+        {
+          "label": "Construindo",
+          "text": "Ecossistema de empreendedorismo na LEPV."
+        },
+        {
+          "label": "Aprendendo",
+          "text": "IA, engenharia de software e tecnologias emergentes."
+        },
+        {
+          "label": "Explorando",
+          "text": "Ideias de startup e oportunidades em tecnologia."
+        }
+      ]
+    }
   },
   "pages": {
     "activities": {

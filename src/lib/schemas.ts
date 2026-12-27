@@ -143,6 +143,7 @@ export const aboutSchema = z
 
 // Textos de interface (src/content/ui/<lang>.json). Nenhum componente guarda texto próprio.
 const pageText = z.object({ title: text, intro: text }).strict();
+const feature = z.object({ name: text, desc: text }).strict();
 
 export const uiSchema = z
   .object({
@@ -173,7 +174,22 @@ export const uiSchema = z
         rss: text,
       })
       .strict(),
-    home: z.object({ whoami: text, pages: text, contact: text }).strict(),
+    home: z
+      .object({
+        whoami: text,
+        pages: text,
+        contact: text,
+        tagline: text,
+        // Linhas de "$ ls featured/": nome e descrição curta de cada página.
+        featured: z
+          .object({ activities: feature, experience: feature, projects: feature, courses: feature, journal: feature })
+          .strict(),
+        // "$ cat currently.txt": edite os itens aqui para atualizar a home.
+        currently: z
+          .object({ title: text, items: z.array(z.object({ label: text, text }).strict()).min(1) })
+          .strict(),
+      })
+      .strict(),
     pages: z
       .object({
         activities: pageText,

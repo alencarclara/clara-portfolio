@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { getUi } from "../../lib/ui";
-import { LANGS, localePath, type Lang } from "../../lib/i18n";
+import { LANGS, localePath, type Lang, type Page } from "../../lib/i18n";
 import { getPublishedByLang } from "../../lib/published";
 
 export function getStaticPaths() {
@@ -20,33 +20,57 @@ const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/*.{jpg
 const photoSrc = photo ? Object.entries(images).find(([p]) => p.endsWith(`/${photo}`))?.[1].default : undefined;
 if (photo && !photoSrc) throw new Error(`foto não encontrada em src/assets: ${photo}`);
 
-const pages = [
-  [localePath(lang, "activities", import.meta.env.BASE_URL), ui.pages.activities.title],
-  [localePath(lang, "experience", import.meta.env.BASE_URL), ui.pages.experience.title],
-  [localePath(lang, "courses", import.meta.env.BASE_URL), ui.pages.courses.title],
-  [localePath(lang, "projects", import.meta.env.BASE_URL), ui.pages.projects.title],
-  [localePath(lang, "journal", import.meta.env.BASE_URL), ui.pages.journal.title],
-] as const;
+// Ordem das linhas de "$ ls featured/"; nome e descrição vêm de ui.home.featured.
+const order: Page[] = ["activities", "experience", "projects", "courses", "journal"];
+const featured = order.map((page, i) => ({
+  n: String(i + 1).padStart(2, "0"),
+  href: localePath(lang, page, import.meta.env.BASE_URL),
+  ...ui.home.featured[page],
+}));
+const taglineParts = ui.home.tagline.split("·").map((s) => s.trim());
 ---
 <Base title={ui.site.name} current="home" lang={lang}>
   <section class="hero">
-    {photoSrc && <Image src={photoSrc} alt={photo_alt!} width={320} height={320} />}
+    {photoSrc && <Image class="hero-photo" src={photoSrc} alt={photo_alt!} width={480} height={480} />}
     <div class="hero-text">
       <p class="label">{ui.home.whoami}</p>
-      <h1>{title}</h1>
-      <div class="prose"><Content /></div>
-      <p>
+      <h1 class="hero-name">{title}</h1>
+      <p class="tagline">
+        {taglineParts.map((part, i) => (
+          <>{i > 0 && <span class="sep"> · </span>}<span class="part">{part}</span></>
+        ))}
+      </p>
+      <div class="prose hero-intro"><Content /></div>
+      <p class="hero-actions">
         <a class="button" href="#paginas">{cta_label}</a>
-        {" "}
-        <a href={linkedin_url} rel="noopener noreferrer">{ui.home.contact}</a>
+        <a class="link-quiet" href={linkedin_url} rel="noopener noreferrer">{ui.home.contact}<span aria-hidden="true"> ↗</span></a>
       </p>
     </div>
   </section>
-  <hr />
-  <section id="paginas">
-    <h2 class="label">{ui.home.pages}</h2>
-    <ul class="page-list">
-      {pages.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+
+  <section id="paginas" class="home-section" aria-labelledby="featured-title">
+    <h2 id="featured-title" class="label">{ui.home.pages}</h2>
+    <ul class="featured">
+      {featured.map((f) => (
+        <li>
+          <a class="featured-row" href={f.href}>
+            <span class="featured-n" aria-hidden="true">{f.n}</span>
+            <span class="featured-name">{f.name}</span>
+            <span class="featured-desc">{f.desc}</span>
+            <span class="featured-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
     </ul>
+  </section>
+
+  <section class="home-section" aria-labelledby="currently-title">
+    <h2 id="currently-title" class="label">{ui.home.currently.title}</h2>
+    <dl class="currently">
+      {ui.home.currently.items.map((item) => (
+        <div><dt>{item.label}:</dt><dd>{item.text}</dd></div>
+      ))}
+    </dl>
+    <p class="prompt" aria-hidden="true">$ <span class="cursor"></span></p>
   </section>
 </Base>
