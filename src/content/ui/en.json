@@ -6,8 +6,8 @@
   "nav": {
     "label": "Main",
     "home": "Home",
-    "activities": "Activities",
-    "experience": "Internships and Research",
+    "activities": "Entrepreneurship",
+    "experience": "Internships",
     "courses": "Courses",
     "projects": "Projects",
     "journal": "Journal"
@@ -64,8 +64,48 @@
   },
   "home": {
     "whoami": "$ whoami",
-    "pages": "$ ls pages/",
-    "contact": "LinkedIn"
+    "pages": "$ ls featured/",
+    "contact": "LinkedIn",
+    "tagline": "Computer Engineering · Entrepreneurship · Technology",
+    "featured": {
+      "activities": {
+        "name": "Entrepreneurship",
+        "desc": "Building communities and ventures."
+      },
+      "experience": {
+        "name": "Internships",
+        "desc": "Professional experiences and academic research."
+      },
+      "projects": {
+        "name": "Projects",
+        "desc": "Software development and technology experiments."
+      },
+      "courses": {
+        "name": "Courses",
+        "desc": "Courses, certifications and continuous learning."
+      },
+      "journal": {
+        "name": "Journal",
+        "desc": "Ideas, reflections and experiences along the way."
+      }
+    },
+    "currently": {
+      "title": "$ cat currently.txt",
+      "items": [
+        {
+          "label": "Building",
+          "text": "Entrepreneurship ecosystem at LEPV."
+        },
+        {
+          "label": "Learning",
+          "text": "AI, software engineering and emerging technologies."
+        },
+        {
+          "label": "Exploring",
+          "text": "Startup ideas and opportunities in technology."
+        }
+      ]
+    }
   },
   "pages": {
     "activities": {

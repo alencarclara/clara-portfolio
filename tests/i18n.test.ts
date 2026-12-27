@@ -84,6 +84,35 @@ describe("i18n > textos de interface", () => {
     expect(uiSchema.safeParse(rest).success, "journal deve ser obrigatório").toBe(false);
   });
 
+  it("home: tagline, featured (5 páginas com name e desc) e currently obrigatórios", () => {
+    for (const l of LANGS) {
+      const home = uiOf(l).home;
+      expect(home.tagline, `${l}.json`).toBeTruthy();
+      expect(Object.keys(home.featured).sort(), `${l}.json`).toEqual(["activities", "courses", "experience", "journal", "projects"]);
+      for (const f of Object.values(home.featured) as { name: string; desc: string }[]) {
+        expect(Object.keys(f).sort()).toEqual(["desc", "name"]);
+      }
+      expect(home.currently.title).toBeTruthy();
+      expect(home.currently.items.length).toBeGreaterThan(0);
+    }
+    const base = uiOf("pt");
+    for (const key of ["tagline", "featured", "currently"] as const) {
+      const { [key]: _omit, ...home } = base.home;
+      expect(uiSchema.safeParse({ ...base, home }).success, `home.${key} deve ser obrigatório`).toBe(false);
+    }
+    const empty = { ...base, home: { ...base.home, currently: { ...base.home.currently, items: [] } } };
+    expect(uiSchema.safeParse(empty).success, "currently.items precisa de ao menos 1 item").toBe(false);
+  });
+
+  it("o header (nav) usa os mesmos nomes das linhas de destaque da home", () => {
+    for (const l of LANGS) {
+      const ui = uiOf(l);
+      for (const [page, f] of Object.entries(ui.home.featured) as [string, { name: string }][]) {
+        expect(ui.nav[page], `${l}.json nav.${page}`).toBe(f.name);
+      }
+    }
+  });
+
   it("o placeholder 'soon' do Journal foi removido de pages.journal", () => {
     for (const l of LANGS) expect(Object.keys(uiOf(l).pages.journal).sort()).toEqual(["intro", "title"]);
   });
